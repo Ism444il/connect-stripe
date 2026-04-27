@@ -1,0 +1,27 @@
+[Unit]
+Description=Stripe Connect Transfer — Frontend (Next.js)
+After=network.target connect-backend.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/connect-stripe/frontend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=BACKEND_URL=http://127.0.0.1:4242
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=connect-frontend
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

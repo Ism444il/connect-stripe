@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+.card {
+  @apply bg-white rounded-xl shadow-card border border-slate-200/70;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+.btn-secondary { @apply btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-50; }
+.btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+.input {
+  @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-soft focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 placeholder:text-slate-400;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+}
+.badge-success { @apply badge bg-emerald-50 text-emerald-700 border border-emerald-200; }
+.badge-danger  { @apply badge bg-red-50 text-red-700 border border-red-200; }
+.badge-warn    { @apply badge bg-amber-50 text-amber-700 border border-amber-200; }
+.badge-neutral { @apply badge bg-slate-100 text-slate-700 border border-slate-200; }
+
+.dot { @apply inline-block h-2 w-2 rounded-full; }
+.dot-green { @apply bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]; }
+.dot-red   { @apply bg-red-500 shadow-[0_0_0_3px_rgba(239,68,68,0.18)]; }
+.dot-amber { @apply bg-amber-500 shadow-[0_0_0_3px_rgba(245,158,11,0.2)]; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-slate-200 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }

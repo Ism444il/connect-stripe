@@ -1,0 +1,26 @@
+[Unit]
+Description=Stripe Connect Transfer — Backend (Express)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/connect-stripe/backend
+EnvironmentFile=/var/www/connect-stripe/backend/.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=connect-backend
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/connect-stripe/backend/data
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
